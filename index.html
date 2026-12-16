@@ -247,6 +247,19 @@ if (isIOS || isAnd) {
     const s = document.createElement("span"); s.className = "yours"; s.textContent = "SEU APARELHO"; a.appendChild(s);
   });
 }
+/* iPhone/iPad não instala APK: nos apps só de Android, o botão avisa em vez de abrir o GitHub */
+if (isIOS) {
+  document.querySelectorAll('[data-os="android"]').forEach(a => {
+    a.removeAttribute("download"); a.removeAttribute("target");
+    const tx = a.querySelector(".tx");
+    if (tx) tx.innerHTML = "Só para Android<small>No iPhone/iPad use o Sound Player</small>";
+    a.href = "#sp"; a.style.opacity = ".65";
+    a.addEventListener("click", e => {
+      e.preventDefault();
+      alert("Este app é só para Android (arquivo .apk).\nNo iPhone/iPad funciona apenas o Sound Player. Para baixar no Android, abra esta página no celular ou tablet Android.");
+    });
+  });
+}
 /* atalhos "Tenho…": rola até o app e dá um brilho no cartão */
 document.querySelectorAll(".pick a").forEach(a => a.addEventListener("click", () => {
   const c = document.querySelector(a.getAttribute("href")); if (!c) return;
