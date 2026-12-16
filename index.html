@@ -72,6 +72,8 @@ details[open] summary .pl{transform:rotate(45deg)}
 .safe{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:rgba(74,222,128,.06);border:1px solid rgba(74,222,128,.25);font-size:14px;color:var(--dim);margin-bottom:12px}
 .safe svg{width:22px;height:22px;flex:none;stroke:var(--ok);fill:none;stroke-width:2}
 .safe b{color:var(--ink)}
+.dl2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px;margin:4px 0 14px}
+.dl2 .btn{--c:#f59e0b;--c2:#ea580c}
 .foot{text-align:center;margin-top:34px}
 .wa{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:16px;background:#22c55e;color:#04160a;font-weight:800;box-shadow:0 14px 30px -14px #22c55e}
 .wa svg{width:22px;height:22px;fill:#04160a}
@@ -178,6 +180,28 @@ details[open] summary .pl{transform:rotate(45deg)}
         <li>No Sitecase, toque no <b>+</b> → <b>Abrir arquivo HTML</b> → escolha o <b>Sound Player</b>.</li>
         <li>Nos <b>3 pontinhos</b> → <b>Exibição</b> → <b>Tela cheia</b>. Conecte no Wi-Fi da mesa e, se pedir <b>rede local</b>, toque em <b>Permitir</b>.</li>
       </ol></div></details>
+  </section>
+
+  <section class="sec" aria-label="Organizar o pendrive" id="pendrive">
+    <h3>Organizar o pendrive (STX Control)</h3>
+    <details open><summary>Ferramenta para separar os CDs por estilo<span class="pl">+</span></summary>
+      <div class="inner">
+        <p style="margin-bottom:12px">Ela separa os CDs do seu pendrive por estilo (Forró, Piseiro, Sertanejo…). Só <b>renomeia as pastas</b>, não mexe nas suas músicas. Depois, no app, tudo aparece organizado em árvores. Funciona no <b>computador com Windows</b>.</p>
+        <div class="dl2">
+          <a class="btn pri" href="Organizar-Pendrive.bat" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/></svg><span class="tx">Baixar a ferramenta<small>Organizar-Pendrive.bat · Windows</small></span></a>
+          <a class="btn" href="Como-organizar-o-pendrive.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg><span class="tx">Passo a passo em PDF<small>Para imprimir ou mandar ao cliente</small></span></a>
+        </div>
+        <ol>
+          <li>Coloque o <b>pendrive</b> no computador.</li>
+          <li>Dê <b>dois cliques</b> no arquivo <b>Organizar-Pendrive.bat</b>. Se o Windows mostrar um aviso azul, clique em <b>Mais informações</b> → <b>Executar assim mesmo</b>.</li>
+          <li>Digite <b>1</b> (opção automática) e aperte <b>Enter</b>.</li>
+          <li>Digite a <b>letra do pendrive</b> (por exemplo <b>F</b>) e aperte <b>Enter</b>.</li>
+          <li>Confira na tela a lista do que vai mudar e digite <b>S</b> para aplicar.</li>
+          <li>Coloque o pendrive no processador e, no app STX Control, toque em <b>Atualizar pendrive</b>. Pronto!</li>
+        </ol>
+        <p style="margin-top:12px"><b>Outras opções do menu:</b> 4 desfaz um estilo só · 5 desfaz tudo · 6 arruma o nome das pastas da raiz (tira o número) · 7 joga tudo na raiz do pendrive · 0 sai.</p>
+        <p style="margin-top:8px"><b>Dica:</b> na primeira vez, se quiser mais segurança, teste numa cópia do pendrive.</p>
+      </div></details>
   </section>
 
   <footer class="foot">
