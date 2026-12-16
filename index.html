@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c10">
+<title>Apps do @guucds · Sound Player, STX Control e DS Control</title>
+<meta name="description" content="Escolha o app do seu equipamento: Sound Player (mesa Soundcraft Ui), STX Control (processadores Stetsom STX) e DS Control (Stetsom DS Player).">
+<meta property="og:title" content="Apps do @guucds">
+<meta property="og:description" content="Sound Player, STX Control e DS Control — escolha o app do seu equipamento e baixe.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--ink:#eef2f6;--dim:#93a0ad;--dim2:#5c6673;--line:rgba(255,255,255,.08);--glass:rgba(255,255,255,.04);--panel:#12161c;--ok:#4ade80}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;color:var(--ink);min-height:100vh;
+  background:radial-gradient(900px 520px at 15% -10%,rgba(34,211,238,.13),transparent 60%),radial-gradient(900px 520px at 85% -10%,rgba(245,158,11,.11),transparent 60%),radial-gradient(800px 500px at 50% 110%,rgba(168,85,247,.10),transparent 60%),#0a0c10;
+  padding:38px 16px 34px}
+.wrap{max-width:1080px;margin:0 auto}
+a{color:inherit;text-decoration:none}
+.hero{text-align:center;margin-bottom:26px}
+.brand{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:99px;background:var(--glass);border:1px solid var(--line);font-weight:800;letter-spacing:.2px}
+.brand i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#22d3ee,#a855f7 55%,#f59e0b)}
+.brand i svg{width:17px;height:17px;fill:#0a0c10}
+h1{font-size:clamp(28px,5.4vw,42px);font-weight:850;letter-spacing:-.8px;line-height:1.08;margin-top:18px}
+h1 span{background:linear-gradient(90deg,#22d3ee,#a78bfa,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--dim);font-size:16px;margin:10px auto 0;max-width:560px}
+.pick{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+.pick a{padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:var(--glass);font-size:13.5px;font-weight:650;color:var(--dim)}
+.pick a b{color:var(--ink)}
+.pick a:hover,.pick a:focus-visible{border-color:var(--c);color:var(--ink);outline:none}
+.plat[hidden]{display:none}.plat{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:12.5px;color:var(--dim)}
+.plat .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:stretch}
+.card{--c:#22d3ee;--c2:#0ea5b7;position:relative;display:flex;flex-direction:column;border-radius:22px;padding:22px 20px 20px;
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01)),var(--panel);border:1px solid var(--line);overflow:hidden;scroll-margin-top:16px}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--c),var(--c2))}
+.card::after{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-120px;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 68%);opacity:.12;pointer-events:none}
+.card.flash{animation:flash 1.2s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 0 var(--c)}40%{box-shadow:0 0 0 4px var(--c)}100%{box-shadow:0 0 0 0 transparent}}
+.sp{--c:#22d3ee;--c2:#0ea5b7}.stx{--c:#f59e0b;--c2:#ea580c}.ds{--c:#a855f7;--c2:#6366f1}
+.top{display:flex;align-items:center;gap:14px}
+.ico{width:58px;height:58px;flex:none;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,var(--c),var(--c2));box-shadow:0 14px 30px -12px var(--c),inset 0 1px 0 rgba(255,255,255,.35)}
+.ico svg{width:32px;height:32px;fill:none;stroke:#0a0c10;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ico svg.f{fill:#0a0c10;stroke:none}
+.nm h2{font-size:23px;font-weight:820;letter-spacing:-.3px;line-height:1.1}
+.nm small{display:block;color:var(--c);font-weight:700;font-size:12.5px;letter-spacing:.3px;margin-top:3px;text-transform:uppercase}
+.desc{color:var(--dim);font-size:14.5px;margin:14px 0 12px}
+.for{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.for span{font-size:12px;font-weight:650;padding:4px 9px;border-radius:8px;background:var(--glass);border:1px solid var(--line);color:var(--ink)}
+ul.feat{list-style:none;display:grid;gap:7px;margin-bottom:16px;font-size:14px}
+ul.feat li{display:flex;gap:9px;align-items:flex-start}
+ul.feat li::before{content:"";flex:none;width:6px;height:11px;margin:3px 7px 0 5px;border:solid var(--c);border-width:0 2.6px 2.6px 0;transform:rotate(45deg)}
+.price{margin-top:auto;display:flex;flex-direction:column;gap:1px;font-size:13px;color:var(--dim);padding:11px 0 14px;border-top:1px solid var(--line)}
+.price .free{color:var(--ok);font-weight:750}
+.btns{display:grid;gap:9px}
+.btn{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:15px;font-weight:750;border:1px solid var(--line);background:var(--glass);transition:transform .12s,border-color .15s}
+.btn:active{transform:scale(.98)}
+.btn:hover,.btn:focus-visible{border-color:var(--c);outline:none}
+.btn.pri{background:linear-gradient(135deg,var(--c),var(--c2));color:#0a0c10;border-color:transparent;box-shadow:0 12px 28px -14px var(--c)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn .tx{flex:1;line-height:1.2}.btn .tx small{display:block;font-size:12px;font-weight:600;opacity:.75;margin-top:2px}
+.btn .yours{font-size:10.5px;font-weight:800;letter-spacing:.4px;padding:3px 7px;border-radius:6px;background:rgba(10,12,16,.22)}
+.btn:not(.pri) .yours{background:var(--c);color:#0a0c10}
+.note{font-size:12.5px;color:var(--dim);margin-top:2px}
+.sec{margin:34px auto 0;max-width:760px}
+.sec h3{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim);margin:0 0 12px 4px}
+details{border:1px solid var(--line);border-radius:16px;background:var(--panel);margin-bottom:10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:15px 16px;font-weight:750;display:flex;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary .pl{margin-left:auto;color:var(--dim);font-size:20px;transition:transform .2s}
+details[open] summary .pl{transform:rotate(45deg)}
+.inner{padding:0 18px 16px;color:var(--dim);font-size:14.5px}
+.inner ol{padding-left:20px;display:grid;gap:8px}.inner b{color:var(--ink)}
+.safe{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:rgba(74,222,128,.06);border:1px solid rgba(74,222,128,.25);font-size:14px;color:var(--dim);margin-bottom:12px}
+.safe svg{width:22px;height:22px;flex:none;stroke:var(--ok);fill:none;stroke-width:2}
+.safe b{color:var(--ink)}
+.foot{text-align:center;margin-top:34px}
+.wa{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:16px;background:#22c55e;color:#04160a;font-weight:800;box-shadow:0 14px 30px -14px #22c55e}
+.wa svg{width:22px;height:22px;fill:#04160a}
+.socials{display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.soc{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:12px;background:var(--glass);border:1px solid var(--line);font-size:13.5px;font-weight:650;color:var(--dim)}
+.soc svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2}
+.copy{color:var(--dim2);font-size:12px;margin-top:18px}
+</style></head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="brand"><i><svg viewBox="0 0 32 32"><rect x="5" y="13" width="3.6" height="6" rx="1.8"/><rect x="10.6" y="8" width="3.6" height="16" rx="1.8"/><rect x="16.2" y="4.5" width="3.6" height="23" rx="1.8"/><rect x="21.8" y="10" width="3.6" height="12" rx="1.8"/></svg></i>@guucds</div>
+    <h1>Escolha o app do <span>seu equipamento</span></h1>
+    <p class="sub">Três apps para o seu som: toque no que combina com o que você tem e baixe. Todos com <b style="color:var(--ink)">1 mês de teste grátis</b>.</p>
+    <nav class="pick" aria-label="Escolher pelo equipamento">
+      <a href="#sp" style="--c:#22d3ee">Tenho <b>mesa Soundcraft Ui</b></a>
+      <a href="#stx" style="--c:#f59e0b">Tenho <b>processador Stetsom STX</b></a>
+      <a href="#ds" style="--c:#a855f7">Tenho <b>Stetsom DS Player</b></a>
+    </nav>
+    <div class="plat" id="plat" hidden><span class="dot"></span><span id="platTxt"></span></div>
+  </header>
+
+  <main class="grid">
+    <!-- ================= SOUND PLAYER ================= -->
+    <article class="card sp" id="sp">
+      <div class="top">
+        <div class="ico"><svg class="f" viewBox="0 0 32 32"><rect x="5" y="13" width="3.6" height="6" rx="1.8"/><rect x="10.6" y="8" width="3.6" height="16" rx="1.8"/><rect x="16.2" y="4.5" width="3.6" height="23" rx="1.8"/><rect x="21.8" y="10" width="3.6" height="12" rx="1.8"/></svg></div>
+        <div class="nm"><h2>Sound Player</h2><small>Mesa Soundcraft Ui · Wi-Fi</small></div>
+      </div>
+      <p class="desc">Controle as músicas do pendrive da mesa pelo tablet ou celular, com a mesa completa na palma da mão.</p>
+      <div class="for"><span>Soundcraft Ui12</span><span>Soundcraft Ui16</span></div>
+      <ul class="feat">
+        <li>Pastas, busca, fila, favoritas e listas</li>
+        <li>Fade automático e próxima música sem silêncio</li>
+        <li>Capas dos CDs e fotos dos artistas</li>
+        <li>Mesa completa: volumes, EQ com espectro, efeitos</li>
+      </ul>
+      <div class="price"><span class="free">Teste grátis de 1 mês</span><span>Planos a partir de R$ 19,99/mês</span></div>
+      <div class="btns">
+        <a class="btn pri" data-os="android" data-app="sp" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span class="tx">Baixar para Android<small>Celular ou tablet</small></span></a>
+        <a class="btn" data-os="ios" data-app="sp" href="#" download><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 1.43c0 1.14-.47 2.27-1.2 3.09-.8.88-2.1 1.56-3.16 1.47-.13-1.12.42-2.29 1.16-3.06.82-.86 2.2-1.5 3.2-1.5zM20.5 17.1c-.55 1.25-.81 1.81-1.52 2.92-.99 1.54-2.38 3.46-4.1 3.47-1.53.02-1.92-1-3.99-.98-2.07.01-2.5 1-4.03.98-1.72-.02-3.04-1.75-4.03-3.29C.06 15.93-.23 10.8 1.5 8.13c1.23-1.9 3.17-3.01 5-3.01 1.86 0 3.03 1.02 4.57 1.02 1.5 0 2.41-1.02 4.57-1.02 1.63 0 3.36.89 4.59 2.42-4.03 2.21-3.38 7.97.27 9.56z"/></svg><span class="tx">Baixar para iPhone / iPad<small>Abre no app grátis HTML Viewer (Sitecase)</small></span></a>
+      </div>
+    </article>
+
+    <!-- ================= STX CONTROL ================= -->
+    <article class="card stx" id="stx">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 4v6M5 14v6M12 4v2M12 10v10M19 4v10M19 18v2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="19" cy="16" r="2"/></svg></div>
+        <div class="nm"><h2>STX Control</h2><small>Processadores Stetsom STX · Bluetooth</small></div>
+      </div>
+      <p class="desc">O controle do seu processador Stetsom com player do pendrive, regulagens e voltímetro — mais completo que o app oficial.</p>
+      <div class="for"><span>STX2436BT</span><span>STX2448BT</span><span>STX2496BT</span><span>STX2496 Nano</span><span>LDX24</span></div>
+      <ul class="feat">
+        <li>Pastas do pendrive organizadas, busca e playlists</li>
+        <li>Regulagens completas: equalizador, crossover e mais</li>
+        <li>Voltímetro com alerta de tensão</li>
+        <li>Central Técnica: cálculos de som e alinhamento</li>
+      </ul>
+      <div class="price"><span class="free">Teste grátis de 1 mês</span><span>Planos a partir de R$ 13,99/mês</span></div>
+      <div class="btns">
+        <a class="btn pri" data-os="android" data-app="stx" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span class="tx">Baixar para Android<small>Celular ou tablet com Bluetooth</small></span></a>
+      </div>
+      <p class="note">Só para Android (o iPhone não deixa apps de fora conversarem com o processador por Bluetooth).</p>
+    </article>
+
+    <!-- ================= DS CONTROL ================= -->
+    <article class="card ds" id="ds">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3a9 9 0 0 1 9 9"/></svg></div>
+        <div class="nm"><h2>DS Control</h2><small>Stetsom DS Player · Bluetooth</small></div>
+      </div>
+      <p class="desc">Um jeito novo e organizado de usar o seu Stetsom DS Player: pastas certinhas, playlists e visual moderno.</p>
+      <div class="for"><span>Stetsom DS Player</span><span>DSPlayer-CTRL</span></div>
+      <ul class="feat">
+        <li>Pastas e subpastas sem voltar ao início</li>
+        <li>Playlists e escolher a próxima música</li>
+        <li>Capa do CD e equalização</li>
+        <li>Liga/desliga e fontes USB, Bluetooth e RCA</li>
+      </ul>
+      <div class="price"><span class="free">Teste grátis de 1 mês</span><span>Planos a partir de R$ 13,99/mês</span></div>
+      <div class="btns">
+        <a class="btn pri" data-os="android" data-app="ds" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span class="tx" id="dsTx">Baixar para Android<small>Celular ou tablet com Bluetooth</small></span></a>
+      </div>
+      <p class="note">Só para Android.</p>
+    </article>
+  </main>
+
+  <section class="sec" aria-label="Como instalar">
+    <h3>Como instalar</h3>
+    <div class="safe"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+      <div><b>Apps seguros.</b> Eles vêm direto de mim, não da Play Store / App Store. Por isso o aparelho mostra um aviso na hora de instalar — é normal, veja abaixo como liberar.</div></div>
+    <details><summary>Instalar no Android (os 3 apps)<span class="pl">+</span></summary>
+      <div class="inner"><ol>
+        <li>Toque em <b>Baixar para Android</b> no app que você quer. Quando terminar, abra o arquivo <b>.apk</b> (fica em Downloads ou na barra de notificações).</li>
+        <li>Na primeira vez, o Android diz que não pode instalar apps desconhecidos: toque em <b>Configurações</b>, ligue <b>Permitir desta fonte</b>, volte e toque em <b>Instalar</b>.</li>
+        <li>Se aparecer <b>"Bloqueado pelo Play Protect"</b>, toque em <b>Mais detalhes</b> → <b>Instalar mesmo assim</b>.</li>
+        <li>Abra o app: o teste grátis de 1 mês começa sozinho.</li>
+        <li><b>STX Control e DS Control:</b> permita o <b>Bluetooth</b> e a <b>localização</b> quando o app pedir, e feche o app oficial da Stetsom (o aparelho aceita só uma conexão por vez).</li>
+      </ol></div></details>
+    <details><summary>Instalar no iPhone / iPad (Sound Player)<span class="pl">+</span></summary>
+      <div class="inner"><ol>
+        <li>Toque em <b>Baixar para iPhone / iPad</b> e salve em <b>Arquivos</b>. Se abrir em vez de baixar, segure o dedo no botão e escolha <b>Baixar arquivo</b>.</li>
+        <li>Na <b>App Store</b>, instale o app gratuito <b>HTML Viewer - Sitecase</b> e abra.</li>
+        <li>No Sitecase, toque no <b>+</b> → <b>Abrir arquivo HTML</b> → escolha o <b>Sound Player</b>.</li>
+        <li>Nos <b>3 pontinhos</b> → <b>Exibição</b> → <b>Tela cheia</b>. Conecte no Wi-Fi da mesa e, se pedir <b>rede local</b>, toque em <b>Permitir</b>.</li>
+      </ol></div></details>
+  </section>
+
+  <footer class="foot">
+    <a class="wa" id="waMain" href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4.1.1.1.7-.1 1.3z"/></svg>Dúvidas? Fale comigo no WhatsApp</a>
+    <div class="socials">
+      <a class="soc" href="https://instagram.com/guucds" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>@guucds</a>
+      <a class="soc" href="https://instagram.com/fiatdodj" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>@fiatdodj</a>
+      <a class="soc" href="https://instagram.com/s10dodj" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>@s10dodj</a>
+    </div>
+    <p class="copy">@guucds · (99) 98400-3657</p>
+  </footer>
+</div>
+<script>
+/* ===== LINKS (troque aqui quando mudar algo) ===== */
+const WA = "5599984003657";
+const LINKS = {
+  sp:  { android: "https://github.com/gudroid/soundplayer/releases/latest/download/SoundPlayer.apk",
+         ios:     "https://github.com/gudroid/soundplayer/releases/latest/download/sound-player-iphone.html" },
+  stx: { android: "https://github.com/gudroid/stx-control-app/releases/latest/download/STX-Control.apk" },
+  ds:  { android: "" }   // DS Control ainda sem link público: coloque aqui o link do APK. Vazio = o botão pede pelo WhatsApp.
+};
+const NAMES = { sp: "Sound Player", stx: "STX Control", ds: "DS Control" };
+const wa = t => "https://wa.me/" + WA + "?text=" + encodeURIComponent(t);
+
+document.querySelectorAll("[data-app]").forEach(a => {
+  const url = (LINKS[a.dataset.app] || {})[a.dataset.os];
+  if (url) a.href = url;
+  else {     // sem link: pede o app pelo WhatsApp
+    a.href = wa("Olá! Quero baixar o " + NAMES[a.dataset.app] + " (Android).");
+    a.removeAttribute("download"); a.target = "_blank"; a.rel = "noopener";
+    const tx = a.querySelector(".tx"); if (tx) tx.innerHTML = "Pedir o app pelo WhatsApp<small>Te mando o link na hora</small>";
+  }
+});
+document.getElementById("waMain").href = wa("Olá! Tenho uma dúvida sobre os apps do @guucds.");
+
+/* qual aparelho está abrindo a página: destaca o botão certo */
+const ua = navigator.userAgent, isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), isAnd = /Android/.test(ua);
+if (isIOS || isAnd) {
+  const p = document.getElementById("plat"); p.hidden = false;
+  document.getElementById("platTxt").innerHTML = isIOS ? "Você está no <b style='color:var(--ink)'>iPhone/iPad</b>: só o Sound Player funciona aqui"
+                                                       : "Você está no <b style='color:var(--ink)'>Android</b>: os 3 apps funcionam";
+  document.querySelectorAll('[data-os="' + (isIOS ? "ios" : "android") + '"]').forEach(a => {
+    const s = document.createElement("span"); s.className = "yours"; s.textContent = "SEU APARELHO"; a.appendChild(s);
+  });
+}
+/* atalhos "Tenho…": rola até o app e dá um brilho no cartão */
+document.querySelectorAll(".pick a").forEach(a => a.addEventListener("click", () => {
+  const c = document.querySelector(a.getAttribute("href")); if (!c) return;
+  c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash");
+}));
+/* link direto: ...#stx já abre destacando o STX Control */
+if (location.hash) { const c = document.querySelector(location.hash); if (c && c.classList.contains("card")) setTimeout(() => c.classList.add("flash"), 300); }
+</script>
+</body></html>
