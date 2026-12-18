@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title STX Control - Organizar pendrive
+title STX CONTROL & DS CONTROL - Organizador de Pendrive
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$f='%~f0'; $a='%~1'; $m='#__'+'PS__#'; iex ((Get-Content -LiteralPath $f -Encoding UTF8 -Raw) -split [regex]::Escape($m),2)[1]"
 exit /b
 #__PS__#
@@ -44,27 +44,67 @@ function Renomeia($pasta, [string]$novo) {
 
 # subpastas com musica de uma arvore (sem contar a propria arvore)
 function Subpastas([string]$dir) { $self = (Get-Item -LiteralPath $dir).FullName; @(PastasComMusica $dir | Where-Object { $_.FullName -ne $self }) }
+# todas as pastas logo dentro da arvore (tenha musica direto nela ou nao)
+function Filhas([string]$dir) { @(Get-ChildItem -LiteralPath $dir -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -notmatch '^(System Volume Information|\$RECYCLE\.BIN)$' }) }
+# o que recebe o ESTILO#: TODAS as pastas logo dentro da arvore + as mais fundas que tem musica
+function ParaMarcar([string]$dir) { @(@(Filhas $dir) + @(Subpastas $dir) | Sort-Object FullName -Unique | Sort-Object { $_.FullName.Length } -Descending) }
+# avisa as pastas sem musica direto nelas (o processador pode nao mostrar o nome delas)
+function Avisa([string]$dir) {
+  foreach ($s in @(Filhas $dir)) {
+    if (TemMusica $s) { continue }
+    $dentro = @(Subpastas $s.FullName)
+    if ($dentro.Count) { $motivo = "as musicas estao em outra pasta dentro dela: " + (($dentro | ForEach-Object { $_.Name }) -join ', ') }
+    else {
+      $ext = @(Get-ChildItem -LiteralPath $s.FullName -File -ErrorAction SilentlyContinue | ForEach-Object { $_.Extension.ToLower() } | Sort-Object -Unique)
+      if ($ext.Count) { $motivo = "so tem arquivos " + ($ext -join ' ') + " (nao contam como musica)" } else { $motivo = "pasta vazia" }
+    }
+    Write-Host "   ATENCAO: '$($s.Name)' - $motivo" -ForegroundColor Yellow
+  }
+}
 function Soltas([string]$dir) { @(Get-ChildItem -LiteralPath $dir -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -match $audio }) }
 
 # marca as SUBPASTAS da arvore (ESTILO#NOME) e as MUSICAS SOLTAS dela (ESTILO#musica.mp3)
 # a propria pasta da arvore nao ganha copia do nome; arvore sem subpastas nao e mexida
+# desktop.ini com "LocalizedResourceName" faz o Windows MOSTRAR um apelido no lugar do nome real da pasta
+function TiraApelido([string]$dir) {
+  $n = 0
+  foreach ($i in @(Get-ChildItem -LiteralPath $dir -Filter desktop.ini -File -Recurse -Force -ErrorAction SilentlyContinue)) {
+    try {
+      $linhas = @([IO.File]::ReadAllLines($i.FullName, [Text.Encoding]::Default))
+      $sem = @($linhas | Where-Object { $_ -notmatch '^\s*LocalizedResourceName\s*=' })
+      if ($sem.Count -eq $linhas.Count) { continue }
+      $attr = [IO.File]::GetAttributes($i.FullName)
+      [IO.File]::SetAttributes($i.FullName, [IO.FileAttributes]::Normal)
+      [IO.File]::WriteAllLines($i.FullName, [string[]]$sem, [Text.Encoding]::Unicode)
+      [IO.File]::SetAttributes($i.FullName, $attr)
+      $n++
+    } catch { Write-Host "   Nao consegui tirar o apelido em $($i.DirectoryName): $($_.Exception.Message)" -ForegroundColor Red }
+  }
+  if ($n) { Write-Host "   OK: apelido do Windows tirado de $n pasta(s) (aperte F5 no Explorador)." -ForegroundColor Green }
+}
+
 function Marca([string]$dir, [string]$grupo) {
   if (-not (EhEstilo $grupo)) { $script:estilos += $grupo }
-  $lista = @(Subpastas $dir)
+  TiraApelido $dir
+  $lista = @(ParaMarcar $dir)
   if (-not $lista.Count) { Write-Host "   (sem subpastas - nao precisa marcar)" -ForegroundColor DarkGray; return }
   $n = 0
   foreach ($s in $lista) { if (Renomeia $s "$grupo#$(Limpa $s.Name)") { $n++ } }
   $m = 0
   foreach ($f in @(Soltas $dir)) { if (Renomeia $f "$grupo#$(Limpa $f.Name)") { $m++ } }
   Write-Host "   OK: $n pasta(s) e $m musica(s) solta(s) marcada(s) com $grupo#" -ForegroundColor Green
+  Avisa $dir
 }
 
 # tira a marcacao (todas, ou so de um grupo) - pastas e musicas
+# todas as pastas (com ou sem musica), para o desfazer
+function TodasPastas([string]$dir) { @(Get-ChildItem -LiteralPath $dir -Directory -Recurse -ErrorAction SilentlyContinue) }
+
 function Desmarca([string]$dir, [string]$soGrupo) {
   $n = 0
-  $itens = @(PastasComMusica $dir)
+  $itens = @(TodasPastas $dir)
   $itens += @(Soltas $dir)
-  foreach ($p in @(PastasComMusica $dir)) { $itens += @(Soltas $p.FullName) }
+  foreach ($p in @(TodasPastas $dir)) { $itens += @(Soltas $p.FullName) }
   foreach ($s in ($itens | Sort-Object FullName -Unique | Sort-Object { $_.FullName.Length } -Descending)) {
     $t = TagDe $s.Name
     if (-not $t) { continue }
@@ -175,22 +215,21 @@ function Menu {
   Clear-Host
   Write-Host ""
   Write-Host "  ==================================================" -ForegroundColor Yellow
-  Write-Host "         STX CONTROL - ORGANIZAR PENDRIVE" -ForegroundColor Yellow
+  Write-Host "       ORGANIZADOR DE PENDRIVE" -ForegroundColor Yellow
+  Write-Host "          STX2496BT & DSPLAYER" -ForegroundColor Yellow
   Write-Host "  ==================================================" -ForegroundColor Yellow
-  Write-Host "  Coloca o ESTILO no comeco do nome das subpastas, ex.:"
-  Write-Host "     FORRO NOVO#REY VAQUEIRO - CD DE NOVEMBRO" -ForegroundColor Cyan
-  Write-Host "  O app junta todas as FORRO NOVO# num grupo FORRO NOVO e"
-  Write-Host "  esconde o 'FORRO NOVO#' na tela. Musica solta vira FORRO NOVO#musica.mp3"
-  Write-Host "  O numero das subpastas fica (a ordem nao muda). Hashtags nao sao mexidas."
+  Write-Host "             STX CONTROL & DS CONTROL" -ForegroundColor Cyan
   Write-Host ""
-  Write-Host "  1 - AUTOMATICO: marca subpastas e musicas soltas com o ESTILO# e tira o numero da raiz"
-  Write-Host "  2 - Pendrive inteiro, digitando o nome de cada pasta principal"
-  Write-Host "  3 - Uma pasta so (voce digita o nome)"
-  Write-Host "  4 - DESFAZER de UM estilo so (escolhe na lista)"
-  Write-Host "  5 - Desfazer TUDO (tira todas as marcacoes)"
-  Write-Host "  6 - Arrumar nome das pastas da raiz (tira numero e copia: SERESTA#17 SERESTA -> SERESTA)"
-  Write-Host "  7 - JOGAR TUDO NA RAIZ do pendrive (pastas e musicas soltas, ja com o ESTILO# na frente)"
+  Write-Host "  MARCAR" -ForegroundColor Yellow
+  Write-Host "  1 - AUTOMATICO: organiza o pendrive e marca subpastas e musicas"
+  Write-Host ""
+  Write-Host "  DESFAZER" -ForegroundColor Yellow
+  Write-Host "  2 - Desfazer de UM estilo so (escolhe na lista)"
+  Write-Host "  3 - Desfazer TUDO (tira todas as marcacoes)"
+  Write-Host ""
   Write-Host "  0 - Sair"
+  Write-Host ""
+  Write-Host "  Desenvolvido por @FIATDODJ" -ForegroundColor Green
   Write-Host ""
   return (Read-Host "  Escolha")
 }
@@ -218,7 +257,7 @@ while ($true) {
       Write-Host ""
       Write-Host "  Vai ficar assim:" -ForegroundColor Cyan
       foreach ($p in $plano) {
-        if (@(Subpastas $p.Pasta.FullName).Count) { Write-Host ("   {0,-50} ->  subpastas e musicas soltas: {1}#..." -f $p.Pasta.Name, $p.Grupo) }
+        if (@(ParaMarcar $p.Pasta.FullName).Count) { Write-Host ("   {0,-50} ->  subpastas e musicas soltas: {1}#..." -f $p.Pasta.Name, $p.Grupo) }
         else { Write-Host ("   {0,-50} ->  sem subpastas (so tira o numero)" -f $p.Pasta.Name) }
       }
       Write-Host ""
@@ -229,27 +268,7 @@ while ($true) {
     }
     '2' {
       $d = Pendrive; if (-not $d) { Volta; break }
-      foreach ($t in @(Principais $d)) {
-        $sug = NomeAuto $t.Name @()
-        $g = Read-Host "  Grupo para '$($t.Name)'  (Enter = $sug, - = pular)"
-        if ($g -eq '-') { continue }
-        if (-not $g) { $g = $sug }
-        Marca $t.FullName $g.Trim()
-      }
-      Volta
-    }
-    '3' {
-      $p = (Read-Host "  Cole o caminho da pasta (ex.: E:\02 FORRO NOVO)").Trim('"', ' ')
-      if (-not (Test-Path -LiteralPath $p -PathType Container)) { Write-Host "  Pasta nao encontrada." -ForegroundColor Red; Volta; break }
-      $sug = NomeAuto (Split-Path $p -Leaf) @()
-      $g = Read-Host "  Nome do grupo (Enter = $sug)"
-      if (-not $g) { $g = $sug }
-      Marca $p $g.Trim()
-      Volta
-    }
-    '4' {
-      $d = Pendrive; if (-not $d) { Volta; break }
-      $todos = @(PastasComMusica $d) + @(Soltas $d); foreach ($p in @(PastasComMusica $d)) { $todos += @(Soltas $p.FullName) }
+      $todos = @(TodasPastas $d) + @(Soltas $d); foreach ($p in @(TodasPastas $d)) { $todos += @(Soltas $p.FullName) }
       $grupos = @($todos | ForEach-Object { TagDe $_.Name } | Where-Object { $_ } | Group-Object | Sort-Object Name)
       if (-not $grupos.Count) { Write-Host "  Nenhuma pasta marcada neste pendrive." -ForegroundColor DarkGray; Volta; break }
       Write-Host ""
@@ -260,38 +279,10 @@ while ($true) {
       else { Write-Host "  Nada foi alterado." }
       Volta
     }
-    '5' {
+    '3' {
       $d = Pendrive; if (-not $d) { Volta; break }
       $ok = Read-Host "  Tirar TODAS as marcacoes de $d ? (S = sim / N = nao)"
       if ($ok -match '^[sS]') { Desmarca $d $null } else { Write-Host "  Nada foi alterado." }
-      Volta
-    }
-    '6' {
-      $d = Pendrive; if (-not $d) { Volta; break }
-      $plano = @(Principais $d | Where-Object { (NomeRaiz $_) -cne $_.Name })
-      if (-not $plano.Count) { Write-Host "  As pastas da raiz ja estao certas." -ForegroundColor DarkGray; Volta; break }
-      Write-Host ""
-      Write-Host "  Vai ficar assim:" -ForegroundColor Cyan
-      foreach ($t in $plano) { Write-Host ("   {0,-50} ->  {1}" -f $t.Name, (NomeRaiz $t)) }
-      Write-Host ""
-      $ok = Read-Host "  Aplicar? (S = sim / N = nao)"
-      if ($ok -match '^[sS]') { TiraNumeroRaiz $d } else { Write-Host "  Nada foi alterado." }
-      Volta
-    }
-    '7' {
-      $d = Pendrive; if (-not $d) { Volta; break }
-      $arv = @(foreach ($t in @(Principais $d)) {
-        $ns = @(Subpastas $t.FullName).Count; $nm = @(Soltas $t.FullName).Count
-        if ($ns -or $nm) { [pscustomobject]@{ Pasta = $t; Estilo = (EstiloDaArvore $t); Subs = $ns; Mus = $nm } }
-      })
-      if (-not $arv.Count) { Write-Host "  Nada para mover." -ForegroundColor DarkGray; Volta; break }
-      Write-Host ""
-      Write-Host "  Vai para a RAIZ do pendrive:" -ForegroundColor Cyan
-      foreach ($a in $arv) { Write-Host ("   {0,-40} ->  {1}#   ({2} pastas, {3} musicas soltas)" -f $a.Pasta.Name, $a.Estilo, $a.Subs, $a.Mus) }
-      Write-Host ""
-      Write-Host "  As pastas das arvores que ficarem vazias sao apagadas." -ForegroundColor Yellow
-      $ok = Read-Host "  Jogar tudo na raiz? (S = sim / N = nao)"
-      if ($ok -match '^[sS]') { JogaNaRaiz $d $arv } else { Write-Host "  Nada foi alterado." }
       Volta
     }
     default { }
