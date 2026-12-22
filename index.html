@@ -136,7 +136,7 @@ details[open] summary .pl{transform:rotate(45deg)}
       <div class="btns">
         <a class="btn pri" data-os="android" data-app="stx" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span class="tx">Baixar para Android<small>Celular ou tablet com Bluetooth</small></span></a>
       </div>
-      <p class="note">Só para Android (o iPhone não deixa apps de fora conversarem com o processador por Bluetooth).</p>
+      <p class="note"><b style="color:#fbbf24">⚠ Funciona só em Android.</b> O arquivo baixa em qualquer aparelho, mas só instala e roda em celular ou tablet Android. Se o download não começar pelo Instagram ou WhatsApp, abra esta página no Chrome.</p>
     </article>
 
     <!-- ================= DS CONTROL ================= -->
@@ -189,7 +189,6 @@ details[open] summary .pl{transform:rotate(45deg)}
         <p style="margin-bottom:12px">Ela separa os CDs do seu pendrive por estilo (Forró, Piseiro, Sertanejo…). Só <b>renomeia as pastas</b>, não mexe nas suas músicas. Depois, no app, tudo aparece organizado em árvores. Funciona no <b>computador com Windows</b>.</p>
         <div class="dl2">
           <a class="btn pri" href="Organizar-Pendrive.bat" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/></svg><span class="tx">Baixar a ferramenta<small>Organizar-Pendrive.bat · Windows</small></span></a>
-          <a class="btn" href="Como-organizar-o-pendrive.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg><span class="tx">Passo a passo em PDF<small>Para imprimir ou mandar ao cliente</small></span></a>
         </div>
         <ol>
           <li>Coloque o <b>pendrive</b> no computador.</li>
@@ -220,7 +219,7 @@ const WA = "5599984003657";
 const LINKS = {
   sp:  { android: "https://github.com/gudroid/soundplayer/releases/latest/download/SoundPlayer.apk",
          ios:     "https://github.com/gudroid/soundplayer/releases/latest/download/sound-player-iphone.html" },
-  stx: { android: "https://github.com/gudroid/stx-control-app/releases/download/v1.0.26/STX-Control.apk" },
+  stx: { android: "https://github.com/gudroid/apps/releases/latest/download/STX-Control.apk" },
   ds:  { android: "https://github.com/gudroid/DSControl/releases/latest/download/app-release.apk" }   // sempre a última versão do DS Control (o arquivo precisa se chamar app-release.apk)
 };
 const NAMES = { sp: "Sound Player", stx: "STX Control", ds: "DS Control" };
@@ -241,7 +240,7 @@ document.getElementById("waMain").href = wa("Olá! Tenho uma dúvida sobre os ap
 const ua = navigator.userAgent, isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), isAnd = /Android/.test(ua);
 if (isIOS || isAnd) {
   const p = document.getElementById("plat"); p.hidden = false;
-  document.getElementById("platTxt").innerHTML = isIOS ? "Você está no <b style='color:var(--ink)'>iPhone/iPad</b>: só o Sound Player funciona aqui"
+  document.getElementById("platTxt").innerHTML = isIOS ? "Você está no <b style='color:var(--ink)'>iPhone/iPad</b>: só o Sound Player funciona aqui (o STX Control baixa, mas só instala em Android)"
                                                        : "Você está no <b style='color:var(--ink)'>Android</b>: os 3 apps funcionam";
   document.querySelectorAll('[data-os="' + (isIOS ? "ios" : "android") + '"]').forEach(a => {
     const s = document.createElement("span"); s.className = "yours"; s.textContent = "SEU APARELHO"; a.appendChild(s);
@@ -249,7 +248,7 @@ if (isIOS || isAnd) {
 }
 /* iPhone/iPad não instala APK: nos apps só de Android, o botão avisa em vez de abrir o GitHub */
 if (isIOS) {
-  document.querySelectorAll('[data-os="android"]').forEach(a => {
+  document.querySelectorAll('[data-os="android"]:not([data-app="stx"])').forEach(a => {
     a.removeAttribute("download"); a.removeAttribute("target");
     const tx = a.querySelector(".tx");
     if (tx) tx.innerHTML = "Só para Android<small>No iPhone/iPad use o Sound Player</small>";
